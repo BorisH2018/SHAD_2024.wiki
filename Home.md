@@ -1116,87 +1116,118 @@ TBD
 
 ## Задание к лабораторной работе:
 
-## По аналогии с лабораторными работами 1 и 2 (необходимо создать папки leaf1, leaf2, spine1, spine2 и скопировать в них конфигурацию FRR из уже существующей папки, например, router1, собрать и запустить топологию виртуальной IP-фабрики согласно прилагаемой схеме. Топологический файл для containerlab прилагается.
+## По аналогии с лабораторными работами 1 и 2 (необходимо создать папки leaf1, leaf2, spine1, spine2, spine3, spine4 и скопировать в них конфигурацию FRR из уже существующей папки, например, router1, собрать и запустить топологию виртуальной IP-фабрики согласно прилагаемой схеме. Топологический файл для containerlab прилагается.
+`$ cat frrlab4.yml`
+
 `name: frrlab4`
 
 `topology:`
 
-`nodes:`
+  `nodes:`
 
-`leaf1:`
+    `leaf1:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- leaf1/daemons:/etc/frr/daemons`
+        `- leaf1/daemons:/etc/frr/daemons`
 
-`leaf2:`
+    `leaf2:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- leaf2/daemons:/etc/frr/daemons`
+        `- leaf2/daemons:/etc/frr/daemons`
 
-`spine1:`
+    `spine1:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- spine1/daemons:/etc/frr/daemons`
+        `- spine1/daemons:/etc/frr/daemons`
 
-`spine2:`
+    `spine2:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- spine2/daemons:/etc/frr/daemons	`
+        `- spine2/daemons:/etc/frr/daemons`
 
-`PC1:`
+    `spine3:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- PC1/daemons:/etc/frr/daemons`
+        `- spine2/daemons:/etc/frr/daemons`
 
-`PC2:`
+    `spine4:`
 
-`kind: linux`
+      `kind: linux`
 
-`image: frrouting/frr:latest`
+      `image: frrouting/frr:latest`
 
-`binds:`
+      `binds:`
 
-`- PC2/daemons:/etc/frr/daemons`
+        `- spine2/daemons:/etc/frr/daemons`
+
+    `PC1:`
+
+     `kind: linux`
+
+     `image: frrouting/frr:latest`
+
+     `binds:`
+
+        `- PC1/daemons:/etc/frr/daemons`
+
+    `PC2:`
+
+     `kind: linux`
+
+     `image: frrouting/frr:latest`
+
+     `binds:`
+
+         `- PC2/daemons:/etc/frr/daemons`
 
 
-`links:`
 
-`- endpoints: ["leaf1:eth1", "spine2:eth1"]`
+  `links:`
 
-`- endpoints: ["leaf1:eth2", "spine1:eth2"]`
+    `- endpoints: ["leaf1:eth1", "spine2:eth1"]`
 
-`- endpoints: ["leaf2:eth2", "spine2:eth2"]`
+    `- endpoints: ["leaf1:eth2", "spine1:eth2"]`
 
-`- endpoints: ["leaf2:eth1", "spine1:eth1"]`
+    `- endpoints: ["leaf1:eth4", "spine3:eth2"]`
 
-`- endpoints: ["PC1:eth1", "leaf1:eth3"]`
+    `- endpoints: ["leaf1:eth5", "spine4:eth1"]`
 
-`- endpoints: ["PC2:eth1", "leaf2:eth3"]`
+    `- endpoints: ["leaf2:eth2", "spine2:eth2"]`
+
+    `- endpoints: ["leaf2:eth1", "spine1:eth1"]`
+
+    `- endpoints: ["leaf2:eth4", "spine3:eth1"]`
+
+    `- endpoints: ["leaf2:eth5", "spine4:eth2"]`
+
+    `- endpoints: ["PC1:eth1", "leaf1:eth3"]`
+
+    `- endpoints: ["PC2:eth1", "leaf2:eth3"]`
 
 ## 2. Настроить на всех устройствах IP-адреса согласно схеме. Router ID - RID, - это адрес lo интерфейса.
 
