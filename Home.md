@@ -45,8 +45,6 @@
 3. Запуск Docker
 `sudo service docker start`
 
-`* Starting Docker: docker [ OK ]`
-
 4. Инсталляция контейнера с FRR (отмечу, что FRR контейнер идет не с самой последней версией FRR, но для наших лабораторных задач это не принципиально)
 `sudo docker pull frrouting/frr`
 
