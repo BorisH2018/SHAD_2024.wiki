@@ -11,7 +11,7 @@
 
 Виртуальные маршрутизатор и РС во всех лабораторных работах - это FRR ( https://docs.frrouting.org/en/latest/overview.html ).
 
-Процедура инсталляции (в примере использовалась Windows + WSL, однако для Убунту она будет аналогичная):
+Процедура инсталляции для Ubuntu (аналогично Windows + WSL):
 1. Инсталляция containerlab
 
 `$echo "deb [trusted=yes] https://apt.fury.io/netdevops/ /" | sudo tee -a /etc/apt/sources.list.d/netdevops.list`
@@ -42,18 +42,16 @@
 `sudo apt-get update`
 `sudo apt-get install -y docker-ce docker-ce-cli containerd.io`
 
-Для инсталляции Docker на других платформах смотрите документацию: https://docs.docker.com/engine/install/
-
 3. Запуск Docker
-`$ sudo service docker start`
+`sudo service docker start`
 
 `* Starting Docker: docker [ OK ]`
 
 4. Инсталляция контейнера с FRR (отмечу, что FRR контейнер идет не с самой последней версией FRR, но для наших лабораторных задач это не принципиально)
-`$ sudo docker pull frrouting/frr`
+`sudo docker pull frrouting/frr`
 
 5. Проверка получения образов
-`$ sudo docker images`
+`sudo docker images`
 
 `REPOSITORY                TAG       IMAGE ID       CREATED         SIZE`
 
@@ -62,7 +60,7 @@
 6. Тестовая топология в containerlab определяется специальным yml файлом ( https://containerlab.dev/manual/topo-def-file/ )
 Ниже его пример для первых двух лабораторных работ.
 
-`$ cat frrlab1_1.yml`
+`cat frrlab1_1.yml`
 
 `name: frrlab1_1`
 
