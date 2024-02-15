@@ -58,253 +58,253 @@
 6. Тестовая топология в containerlab определяется специальным yml файлом ( https://containerlab.dev/manual/topo-def-file/ )
 Ниже его пример для первых двух лабораторных работ.
 
-`cat frrlab1_1.yml`
+cat frrlab1_1.yml
 
-`name: frrlab1_1`
+name: frrlab1_1
 
 
-`topology:`
+topology:
 
-  `nodes:`
+  nodes:
 
-    `router1:`
+    router1:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router1/daemons:/etc/frr/daemons`
+        - router1/daemons:/etc/frr/daemons
 
-    `router2:`
+    router2:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router2/daemons:/etc/frr/daemons`
+        - router2/daemons:/etc/frr/daemons
 
-    `router3:`
+    router3:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router3/daemons:/etc/frr/daemons`
+        - router3/daemons:/etc/frr/daemons
 
-    `PC1:`
+    PC1:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-        `- PC1/daemons:/etc/frr/daemons`
+        - PC1/daemons:/etc/frr/daemons
 
-    `PC2:`
+    PC2:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-         `- PC2/daemons:/etc/frr/daemons`
+         - PC2/daemons:/etc/frr/daemons
 
-    `PC3:`
+    PC3:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-         `- PC3/daemons:/etc/frr/daemons`
-`links:`
+         - PC3/daemons:/etc/frr/daemons
+links:
 
-    `- endpoints: ["router1:eth1", "router2:eth1"]`
+    - endpoints: ["router1:eth1", "router2:eth1"]
 
-    `- endpoints: ["router1:eth2", "router3:eth1"]`
+    - endpoints: ["router1:eth2", "router3:eth1"]
 
-    `- endpoints: ["router2:eth2", "router3:eth2"]`
+    - endpoints: ["router2:eth2", "router3:eth2"]
 
-    `- endpoints: ["PC1:eth1", "router1:eth3"]`
+    - endpoints: ["PC1:eth1", "router1:eth3"]
 
-    `- endpoints: ["PC2:eth1", "router2:eth3"]`
+    - endpoints: ["PC2:eth1", "router2:eth3"]
 
-    `- endpoints: ["PC3:eth1", "router3:eth3"]`
+    - endpoints: ["PC3:eth1", "router3:eth3"]
 
 Файл описывает кол-во и тип узлов, место хранения имиджей, а также топологическую связность между ними (раздел links).
 
 Данный файл необходимо создать в соответствующей папке:
 
-`$ mkdir -p ~/Documents/frrlab `
+$ mkdir -p ~/Documents/frrlab 
 
-`$ cd ~/Documents/frrlab`
+$ cd ~/Documents/frrlab
 
-`$ vi frrlab1_1.yml`
+$ vi frrlab1_1.yml
 
 Далее создаем папку для каждого маршрутизатора FRR:
 
-`$ cd ~/Documents/frrlab`
+$ cd ~/Documents/frrlab
 
-`$ mkdir router1`
+$ mkdir router1
 
-`$ mkdir router2`
+$ mkdir router2
 
-`$ mkdir router3`
+$ mkdir router3
 
-`$ mkdir PC1`
+$ mkdir PC1
 
-`$ mkdir PC2`
+$ mkdir PC2
 
-`$ mkdir PC3`
+$ mkdir PC3
 
 Конфигурация виртуального маршрутизатора FRR (какие протоколы маршрутизации нужны и пр. параметры) задается также файлом:
 
-`~/Documents/frrlab$  cat router1/daemons`
+~/Documents/frrlab$  cat router1/daemons
 
-`# нам нужно только несколько демонов в FRR: zebra, bgp, isis и static`
+# нам нужно только несколько демонов в FRR: zebra, bgp, isis и static
 
-`zebra=yes`
+zebra=yes
 
-`bgpd=yes`
+bgpd=yes
 
-`ospfd=no`
+ospfd=no
 
-`ospf6d=no`
+ospf6d=no
 
-`ripd=no`
+ripd=no
 
-`ripngd=no`
+ripngd=no
 
-`isisd=yes`
+isisd=yes
 
-`pimd=no`
+pimd=no
 
-`ldpd=no`
+ldpd=no
 
-`nhrpd=no`
+nhrpd=no
 
-`eigrpd=no`
+eigrpd=no
 
-`babeld=no`
+babeld=no
 
-`sharpd=no`
+sharpd=no
 
-`staticd=yes`
+staticd=yes
 
-`pbrd=no`
+pbrd=no
 
-`bfdd=no`
+bfdd=no
 
-`fabricd=no`
+fabricd=no
 
 
-`# `
+# 
 
-`# If this option is set the /etc/init.d/frr script automatically loads`
+# If this option is set the /etc/init.d/frr script automatically loads
 
-`# the config via "vtysh -b" when the servers are started.`
+# the config via "vtysh -b" when the servers are started.
 
-`# Check /etc/pam.d/frr if you intend to use "vtysh"!`
+# Check /etc/pam.d/frr if you intend to use "vtysh"!
 
-`# `
+# 
 
-`vtysh_enable=yes`
+vtysh_enable=yes
 
-`zebra_options=" -s 90000000 --daemon -A 127.0.0.1"`
+zebra_options=" -s 90000000 --daemon -A 127.0.0.1"
 
-`bgpd_options="   --daemon -A 127.0.0.1"`
+bgpd_options="   --daemon -A 127.0.0.1"
 
-`ospfd_options="  --daemon -A 127.0.0.1"`
+ospfd_options="  --daemon -A 127.0.0.1"
 
-`ospf6d_options=" --daemon -A ::1"`
+ospf6d_options=" --daemon -A ::1"
 
-`ripd_options="   --daemon -A 127.0.0.1"`
+ripd_options="   --daemon -A 127.0.0.1"
 
-`ripngd_options=" --daemon -A ::1"`
+ripngd_options=" --daemon -A ::1"
 
-`isisd_options="  --daemon -A 127.0.0.1"`
+isisd_options="  --daemon -A 127.0.0.1"
 
-`pimd_options="  --daemon -A 127.0.0.1"`
+pimd_options="  --daemon -A 127.0.0.1"
 
-`ldpd_options="  --daemon -A 127.0.0.1"`
+ldpd_options="  --daemon -A 127.0.0.1"
 
-`nhrpd_options="  --daemon -A 127.0.0.1"`
+nhrpd_options="  --daemon -A 127.0.0.1"
 
-`eigrpd_options="  --daemon -A 127.0.0.1"`
+eigrpd_options="  --daemon -A 127.0.0.1"
 
-`babeld_options="  --daemon -A 127.0.0.1"`
+babeld_options="  --daemon -A 127.0.0.1"
 
-`sharpd_options="  --daemon -A 127.0.0.1"`
+sharpd_options="  --daemon -A 127.0.0.1"
 
-`staticd_options="  --daemon -A 127.0.0.1"`
+staticd_options="  --daemon -A 127.0.0.1"
 
-`pbrd_options="  --daemon -A 127.0.0.1"`
+pbrd_options="  --daemon -A 127.0.0.1"
 
-`bfdd_options="  --daemon -A 127.0.0.1"`
+bfdd_options="  --daemon -A 127.0.0.1"
 
-`fabricd_options="  --daemon -A 127.0.0.1"`
+fabricd_options="  --daemon -A 127.0.0.1"
 
-`#MAX_FDS=1024`
+#MAX_FDS=1024
 
-`# The list of daemons to watch is automatically generated by the init script.`
+# The list of daemons to watch is automatically generated by the init script.
 
-`#watchfrr_options=""`
+#watchfrr_options=""
 
-`# for debugging purposes, you can specify a "wrap" command to start instead`
+# for debugging purposes, you can specify a "wrap" command to start instead
 
-`# of starting the daemon directly, e.g. to use valgrind on ospfd:`
+# of starting the daemon directly, e.g. to use valgrind on ospfd:
 
-`# ospfd_wrap="/usr/bin/valgrind"`
+# ospfd_wrap="/usr/bin/valgrind"
 
-`# or you can use "all_wrap" for all daemons, e.g. to use perf record:`
+# or you can use "all_wrap" for all daemons, e.g. to use perf record:
 
-`# all_wrap="/usr/bin/perf record --call-graph -"`
+# all_wrap="/usr/bin/perf record --call-graph -"
 
-`# the normal daemon command is added to this at the end.`
+# the normal daemon command is added to this at the end.
 
 После создания файла daemons в папке router1 необходимо скопировать этот файл в папку каждого из маршрутизаторов и РС (опционально, можно использовать общий для всех путь):
-`~/Documents/frrlab$ cd router1`
+~/Documents/frrlab$ cd router1
 
-`~/Documents/frrlab/router1$ cp daemons router2/daemons`
+~/Documents/frrlab/router1$ cp daemons router2/daemons
 
-`~/Documents/frrlab/router1$ cp daemons router3/daemons`
+~/Documents/frrlab/router1$ cp daemons router3/daemons
 
-`~/Documents/frrlab/router1$ cp daemons PC1/daemons`
+~/Documents/frrlab/router1$ cp daemons PC1/daemons
 
-`~/Documents/frrlab/router1$ cp daemons PC2/daemons`
+~/Documents/frrlab/router1$ cp daemons PC2/daemons
 
-`~/Documents/frrlab/router1$ cp daemons PC3/daemons`
+~/Documents/frrlab/router1$ cp daemons PC3/daemons
 
 7. После создания конфигурации делаем запуск containerlab
 
-`~/Documents/frrlab$ sudo clab deploy --topo frrlab1_1.yml`
+~/Documents/frrlab$ sudo clab deploy --topo frrlab1_1.yml
 
 8. Проверка, что все контейнеры поднялись
-`~/Documents/frrlab$ sudo docker stats --no-stream`
+~/Documents/frrlab$ sudo docker stats --no-stream
 
 
-`NAME                   CPU %     MEM USAGE / LIMIT`
+NAME                   CPU %     MEM USAGE / LIMIT
 
-`clab-frrlab1_1-PC2       0.01%     19.21MiB / 12.27GiB   `
+clab-frrlab1_1-PC2       0.01%     19.21MiB / 12.27GiB   
 
-`clab-frrlab1_1-router1   0.01%     18.98MiB / 12.27GiB   `
+clab-frrlab1_1-router1   0.01%     18.98MiB / 12.27GiB   
 
-`clab-frrlab1_1-PC1       0.01%     18.85MiB / 12.27GiB   `
+clab-frrlab1_1-PC1       0.01%     18.85MiB / 12.27GiB   
 
-`clab-frrlab1_1-PC3       0.01%     26.27MiB / 12.27GiB   `
+clab-frrlab1_1-PC3       0.01%     26.27MiB / 12.27GiB   
 
-`clab-frrlab1_1-router3   0.14%     18.91MiB / 12.27GiB   `
+clab-frrlab1_1-router3   0.14%     18.91MiB / 12.27GiB   
 
-`clab-frrlab1_1-router2   0.17%     19.21MiB / 12.27GiB `
+clab-frrlab1_1-router2   0.17%     19.21MiB / 12.27GiB 
  
 На этом шаге предварительные базовые настройки закончены.
 
@@ -322,17 +322,17 @@
 
 ### 1.3 Написать генератор конфигурации для остальных PC и R маршрутизаторов на Python
 ### 1.4 Написать скрипт на Python, делающий парсинг вывода следующих команд в читаемом формате, скрипт должен отображать с какого устройства осуществляется вывод, а для ping/traceroute также куда (на какое устройство) они делаются:
-`docker ps`
+docker ps
 
-`sh run (с каждого устройства)`
+sh run (с каждого устройства)
 
-`sh ip route (с каждого устройства)`
+sh ip route (с каждого устройства)
 
-`sh int brief (с каждого устройства)`
+sh int brief (с каждого устройства)
 
-`ping x.x.x.x (где x.x.x.x - адреса lo интерфейсов других R-маршрутизаторов, если пинг производится с R-маршрутизатора; адреса других РС-маршрутизаторов, если пинг производится с РС-маршрутизатора, пинг должен быть успешным)`
+ping x.x.x.x (где x.x.x.x - адреса lo интерфейсов других R-маршрутизаторов, если пинг производится с R-маршрутизатора; адреса других РС-маршрутизаторов, если пинг производится с РС-маршрутизатора, пинг должен быть успешным)
 
-`traceroute x.x.x.x (где x.x.x.x - адреса lo интерфейсов других R-маршрутизаторов, если пинг производится с R-маршрутизатора; адреса других РС-маршрутизаторов, если пинг производится с РС-маршрутизатора, traceroute должен быть успешным и соответствовать сконфигурированным вами статическим маршрутам)`
+traceroute x.x.x.x (где x.x.x.x - адреса lo интерфейсов других R-маршрутизаторов, если пинг производится с R-маршрутизатора; адреса других РС-маршрутизаторов, если пинг производится с РС-маршрутизатора, traceroute должен быть успешным и соответствовать сконфигурированным вами статическим маршрутам)
 
 ## Критерии оценки:
  ### 1.Приложить скрипт - генератор конфигурации для всех устройств и сгенерированные им файлы конфигурации (в имени файла должно быть имя соотв. устройства)
@@ -345,61 +345,61 @@ R1
 ### Часть 1. Настройка IP-адресов и проверка базовой IP-связности между соседними узлами
 **1.Подключаемся к консоли маршрутизатора:**
 
-`~/Documents/frrlab$ sudo docker exec -it clab-frrlab1_1-router1 vtysh`
+~/Documents/frrlab$ sudo docker exec -it clab-frrlab1_1-router1 vtysh
 
 
-`Hello, this is FRRouting (version 8.4_git).`
+Hello, this is FRRouting (version 8.4_git).
 
-`Copyright 1996-2005 Kunihiro Ishiguro, et al.`
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
 
 
-`router1#`
+router1#
 
 **2. Проверяем имеющиеся интерфейсы**
 
-`router1# show interface brief`
+router1# show interface brief
 
-`Interface       Status  VRF             Addresses`
-
-
-`---------------------------`
-
-`eth0            up      default         172.20.20.2/24`
-
-                                        `+ 2001:172:20:20::2/64`
-
-`eth1            up      default`
+Interface       Status  VRF             Addresses
 
 
-`eth2            up      default`
+---------------------------
+
+eth0            up      default         172.20.20.2/24
+
+                                        + 2001:172:20:20::2/64
+
+eth1            up      default
 
 
-`eth3            up      default`
+eth2            up      default
 
 
-`lo              up      default`
+eth3            up      default
+
+
+lo              up      default
 
 **3. Конфигурируем заданные IP-адреса на интерфейсах маршрутизатора (FRR)**
 
-`router1# conf`
+router1# conf
 
-`router1(config)# int lo0`
+router1(config)# int lo0
 
-`router1(config-if)# ip address 10.10.10.1/32`
+router1(config-if)# ip address 10.10.10.1/32
 
-`router1(config-if)# int eth1`
+router1(config-if)# int eth1
 
-`router1(config-if)# ip addr 192.168.1.1/24`
+router1(config-if)# ip addr 192.168.1.1/24
 
-`router1(config-if)# int eth2`
+router1(config-if)# int eth2
 
-`router1(config-if)# ip addr 192.168.2.1/24`
+router1(config-if)# ip addr 192.168.2.1/24
 
-`router1(config-if)# int eth3`
+router1(config-if)# int eth3
 
-`router1(config-if)# ip addr 192.168.11.1/24`
+router1(config-if)# ip addr 192.168.11.1/24
 
-`router1(config-if)# do wr`
+router1(config-if)# do wr
 
 Аналогично делаем для R2 и R3.
 
@@ -407,237 +407,238 @@ R1
 
 R1
 
-`router1# ping 192.168.1.2`
+router1# ping 192.168.1.2
 
-`PING 192.168.1.2 (192.168.1.2): 56 data bytes`
+PING 192.168.1.2 (192.168.1.2): 56 data bytes
 
-`64 bytes from 192.168.1.2: seq=0 ttl=64 time=0.500 ms`
+64 bytes from 192.168.1.2: seq=0 ttl=64 time=0.500 ms
 
-`64 bytes from 192.168.1.2: seq=1 ttl=64 time=0.062 ms`
+64 bytes from 192.168.1.2: seq=1 ttl=64 time=0.062 ms
 
-`64 bytes from 192.168.1.2: seq=2 ttl=64 time=0.055 ms`
+64 bytes from 192.168.1.2: seq=2 ttl=64 time=0.055 ms
 
-`^C`
+^C
 
-`--- 192.168.1.2 ping statistics ---`
+--- 192.168.1.2 ping statistics ---
 
-`3 packets transmitted, 3 packets received, 0% packet loss`
+3 packets transmitted, 3 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.055/0.205/0.500 ms`
+round-trip min/avg/max = 0.055/0.205/0.500 ms
 
 
-`router1# ping 192.168.2.3`
+router1# ping 192.168.2.3
 
-`PING 192.168.2.3 (192.168.2.3): 56 data bytes`
+PING 192.168.2.3 (192.168.2.3): 56 data bytes
 
-`64 bytes from 192.168.2.3: seq=0 ttl=64 time=8.042 ms`
+64 bytes from 192.168.2.3: seq=0 ttl=64 time=8.042 ms
 
-`64 bytes from 192.168.2.3: seq=1 ttl=64 time=0.063 ms`
+64 bytes from 192.168.2.3: seq=1 ttl=64 time=0.063 ms
 
-`^C`
+^C
 
-`--- 192.168.2.3 ping statistics ---`
+--- 192.168.2.3 ping statistics ---
 
-`2 packets transmitted, 2 packets received, 0% packet loss`
+2 packets transmitted, 2 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.063/4.052/8.042 ms`
+round-trip min/avg/max = 0.063/4.052/8.042 ms
 
 R2
 
-`router2# ping 192.168.3.3`
+router2# ping 192.168.3.3
 
-`PING 192.168.3.3 (192.168.3.3): 56 data bytes`
+PING 192.168.3.3 (192.168.3.3): 56 data bytes
 
-`64 bytes from 192.168.3.3: seq=0 ttl=64 time=1.130 ms`
+64 bytes from 192.168.3.3: seq=0 ttl=64 time=1.130 ms
 
-`64 bytes from 192.168.3.3: seq=1 ttl=64 time=0.050 ms`
+64 bytes from 192.168.3.3: seq=1 ttl=64 time=0.050 ms
 
-`64 bytes from 192.168.3.3: seq=2 ttl=64 time=0.048 ms`
+64 bytes from 192.168.3.3: seq=2 ttl=64 time=0.048 ms
 
-`^C`
+^C
 
-`--- 192.168.3.3 ping statistics ---`
+--- 192.168.3.3 ping statistics ---
 
-`3 packets transmitted, 3 packets received, 0% packet loss`
+3 packets transmitted, 3 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.048/0.409/1.130 ms`
+round-trip min/avg/max = 0.048/0.409/1.130 ms
 
-`router2#`
+router2#
 
 PC1
 1. Аналогично - подключаемся к консоли и назначаем IP-адреса
 
-`$sudo docker exec -it clab-frrlab1_1-PC1 vtysh`
+$sudo docker exec -it clab-frrlab1_1-PC1 vtysh
 
-`PC1(config)# int eth1`
+PC1(config)# int eth1
 
-`PC1(config-if)# ip addr 192.168.11.4/24`
+PC1(config-if)# ip addr 192.168.11.4/24
 
-`PC1(config-if)# do wr`
+PC1(config-if)# do wr
+
 2. Проверяем связность до R1
-`PC1(config-if)# do ping 192.168.11.1`
+PC1(config-if)# do ping 192.168.11.1
 
-`PING 192.168.11.1 (192.168.11.1): 56 data bytes`
+PING 192.168.11.1 (192.168.11.1): 56 data bytes
 
-`64 bytes from 192.168.11.1: seq=0 ttl=64 time=0.145 ms`
+64 bytes from 192.168.11.1: seq=0 ttl=64 time=0.145 ms
 
-`64 bytes from 192.168.11.1: seq=1 ttl=64 time=0.126 ms`
+64 bytes from 192.168.11.1: seq=1 ttl=64 time=0.126 ms
 
-`^C`
+^C
 
-`--- 192.168.11.1 ping statistics ---`
+--- 192.168.11.1 ping statistics ---
 
-`2 packets transmitted, 2 packets received, 0% packet loss`
+2 packets transmitted, 2 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.126/0.135/0.145 ms`
+round-trip min/avg/max = 0.126/0.135/0.145 ms
 
 Аналогичную операцию надо провести с РС2 и РС3.
 
 **Часть 2. Настройка статической маршрутизации и проверка IP-связности между узлами**
 R1
-`router1# conf`
+router1# conf
 
-`router1(config)# hostname R1`
+router1(config)# hostname R1
 
-`R1(config)# ip route 10.10.10.2/32 192.168.1.2 eth1`
+R1(config)# ip route 10.10.10.2/32 192.168.1.2 eth1
 
-`R1(config)# ip route 10.10.10.3/32 192.168.2.3 eth2`
+R1(config)# ip route 10.10.10.3/32 192.168.2.3 eth2
 
-`R1(config)# ip route 192.168.22.0/24 192.168.1.2 eth1`
+`R1(config)# ip route 192.168.22.0/24 192.168.1.2 eth1
 
-`R1(config)# ip route 192.168.33.0/24 192.168.2.3 eth2`
+R1(config)# ip route 192.168.33.0/24 192.168.2.3 eth2
 
-`R1(config)# do wr`
+R1(config)# do wr
 
 PC1 (PC2 и PC3 делаем аналогично, только меняем префиксы для соотв. сетей для РС и lo на R-маршрутизаторах)
 
-`PC1# sh run`
+PC1# sh run
 
-`Building configuration...`
+Building configuration...
 
-`Current configuration:`
+Current configuration:
 
-`!`
+!
 
-`frr version 8.4_git`
+frr version 8.4_git
 
-`frr defaults traditional`
+frr defaults traditional
 
-`hostname PC1`
+hostname PC1
 
-`!`
+!
 
-`ip route 10.10.10.0/24 192.168.11.1 eth1`
+ip route 10.10.10.0/24 192.168.11.1 eth1
 
-`ip route 192.168.22.0/24 192.168.11.1 eth1`
+ip route 192.168.22.0/24 192.168.11.1 eth1
 
-`ip route 192.168.33.0/24 192.168.11.1 eth1`
+ip route 192.168.33.0/24 192.168.11.1 eth1
 
-`!`
+!
 
-`interface eth1`
+interface eth1
 
-`ip address 192.168.11.4/24`
+ip address 192.168.11.4/24
 
-`exit`
+exit
 
-`!`
+!
 Проверка связности между РС
 
-`#PC1 <-> PC2`
+#PC1 <-> PC2
 
-`PC1# ping 192.168.22.4`
+PC1# ping 192.168.22.4
 
-`PING 192.168.22.4 (192.168.22.4): 56 data bytes`
+PING 192.168.22.4 (192.168.22.4): 56 data bytes
 
-`64 bytes from 192.168.22.4: seq=0 ttl=62 time=0.124 ms`
+64 bytes from 192.168.22.4: seq=0 ttl=62 time=0.124 ms
 
-`64 bytes from 192.168.22.4: seq=1 ttl=62 time=0.108 ms`
+64 bytes from 192.168.22.4: seq=1 ttl=62 time=0.108 ms
 
-`64 bytes from 192.168.22.4: seq=2 ttl=62 time=0.196 ms`
+64 bytes from 192.168.22.4: seq=2 ttl=62 time=0.196 ms
 
-`64 bytes from 192.168.22.4: seq=3 ttl=62 time=0.107 ms`
+64 bytes from 192.168.22.4: seq=3 ttl=62 time=0.107 ms
 
-`^C`
+^C
 
-`--- 192.168.22.4 ping statistics ---`
+--- 192.168.22.4 ping statistics ---
 
-`4 packets transmitted, 4 packets received, 0% packet loss`
+4 packets transmitted, 4 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.107/0.133/0.196 ms`
+round-trip min/avg/max = 0.107/0.133/0.196 ms
 
-`#PC1 <-> PC3`
+#PC1 <-> PC3
 
-`PC1# ping 192.168.33.4`
+PC1# ping 192.168.33.4
 
-`PING 192.168.33.4 (192.168.33.4): 56 data bytes`
+PING 192.168.33.4 (192.168.33.4): 56 data bytes
 
-`64 bytes from 192.168.33.4: seq=0 ttl=62 time=0.080 ms`
+64 bytes from 192.168.33.4: seq=0 ttl=62 time=0.080 ms
 
-`64 bytes from 192.168.33.4: seq=1 ttl=62 time=0.158 ms`
+64 bytes from 192.168.33.4: seq=1 ttl=62 time=0.158 ms
 
-`64 bytes from 192.168.33.4: seq=2 ttl=62 time=0.084 ms`
+64 bytes from 192.168.33.4: seq=2 ttl=62 time=0.084 ms
 
-`64 bytes from 192.168.33.4: seq=3 ttl=62 time=0.156 ms`
+64 bytes from 192.168.33.4: seq=3 ttl=62 time=0.156 ms
 
-`^C`
+^C
 
-`--- 192.168.33.4 ping statistics ---`
+--- 192.168.33.4 ping statistics ---
 
-`4 packets transmitted, 4 packets received, 0% packet loss`
+4 packets transmitted, 4 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.080/0.119/0.158 ms`
+round-trip min/avg/max = 0.080/0.119/0.158 ms
 
-`PC1#`
+PC1#
 
 Пример (логического) отключения  линка:
-`router1# conf`
+router1# conf
 
-`router1(config)# int eth1`
+router1(config)# int eth1
 
-`router1(config-if)# shutdown`
+router1(config-if)# shutdown
 
 Проверка, что линк отключен:
 
-`router1(config-if)# do sh int eth1`
+router1(config-if)# do sh int eth1
 
-`Interface eth1 is down`
+Interface eth1 is down
 
-`Link ups:       1    last: 2024/02/02 13:07:53.63`
+Link ups:       1    last: 2024/02/02 13:07:53.63
 
-`Link downs:     3    last: 2024/02/03 11:31:10.08`
+Link downs:     3    last: 2024/02/03 11:31:10.08
 
-`vrf: default`
+vrf: default
 
-`index 39 metric 0 mtu 9500 speed 10000`
+index 39 metric 0 mtu 9500 speed 10000
 
-`flags: <BROADCAST,MULTICAST\>`
+flags: <BROADCAST,MULTICAST\>
 
-`Type: Ethernet`
+Type: Ethernet
 
-`HWaddr: aa:c1:ab:00:fe:60`
+HWaddr: aa:c1:ab:00:fe:60
 
-`inet 192.168.1.1/24`
+inet 192.168.1.1/24
 
-`Interface Type VETH`
+Interface Type VETH
 
-`Interface Slave Type None`
+Interface Slave Type None
 
-`protodown: off`
+protodown: off
 
 Необходимые команды на маршрутизаторах:
 
-`sh run`
+sh run
 
-`sh int brief`
+sh int brief
 
-`show ip route`
+show ip route
 
-`show ip route x.x.x.x`
+show ip route x.x.x.x
 
-`ping x.x.x.x`
+ping x.x.x.x
 
-`traceroute x.x.x.x`
+traceroute x.x.x.x
 
 # Лабораторная работа 2: Динамическая маршрутизация с использованием протокола ISIS 
 ![image](https://github.com/BorisH2018/SHAD_2024/assets/40805248/fd3765e0-4597-4296-a674-f81c2db3b49e)
@@ -691,408 +692,403 @@ R1
 **Часть 1. Настройка ISIS**
 1.Подключаемся к консоли маршрутизатора
 
-`$ sudo docker exec -it clab-frrlab1_1-router1 vtysh`
+$ sudo docker exec -it clab-frrlab1_1-router1 vtysh
 
 **2. Базовая настройка ISIS**
 
-`router isis 1`
+router isis 1
 
-`is-type level-2-only`
+is-type level-2-only
 
-`net 49.0001.1000.0000.1001.00`
+net 49.0001.1000.0000.1001.00
 
-`exit`
+exit
 
-`interface lo0`
+interface lo0
 
-`ip router isis 1`
+ip router isis 1
 
-`isis passive`
+isis passive
 
-`exit`
+exit
 
-`interface eth1`
+interface eth1
 
-`ip address 192.168.1.1/24`
+ip address 192.168.1.1/24
 
-`ip router isis 1`
+ip router isis 1
 
-`isis circuit-type level-2-only`
+isis circuit-type level-2-only
 
-`isis network point-to-point`
+isis network point-to-point
 
-`exit`
+exit
 
-`!`
-`interface eth2`
+!
+interface eth2
 
-`ip address 192.168.2.1/24`
+ip address 192.168.2.1/24
 
-`ip router isis 1`
+ip router isis 1
 
-`isis circuit-type level-2-only`
+isis circuit-type level-2-only
 
-`isis network point-to-point`
+isis network point-to-point
 
-`exit`
+exit
 
-`!`
+!
 
-`interface eth3`
+interface eth3
 
-`ip address 192.168.11.1/24`
+ip address 192.168.11.1/24
 
-`ip router isis 1`
+ip router isis 1
 
-`isis circuit-type level-2-only`
+isis circuit-type level-2-only
 
-`isis network point-to-point`
+isis network point-to-point
 
-`exit`
+exit
 
 Для РС и остальных R-маршрутизаторов провести аналогичные настройки. (параметры NET брать из схемы).
 
-`PC1(config)# router isis 1`
+PC1(config)# router isis 1
 
-`PC1(config-router)# net 49.0001.0000.0000.0001.00`
+PC1(config-router)# net 49.0001.0000.0000.0001.00
 
-`PC1(config-router)# is-type level-2-only`
+PC1(config-router)# is-type level-2-only
 
-`PC1(config-router)# exit`
+PC1(config-router)# exit
 
-`PC1(config)# int lo`
+PC1(config)# int lo
 
-`PC1(config-if)# ip router isis 1`
+PC1(config-if)# ip router isis 1
 
-`PC1(config-if)# isis passive`
+PC1(config-if)# isis passive
 
-`PC1(config-if)# int eth1`
+PC1(config-if)# int eth1
 
-`PC1(config-if)# ip router isis 1`
+PC1(config-if)# ip router isis 1
 
-`PC1(config-if)# isis network point-to-point`
+PC1(config-if)# isis network point-to-point
 
-`PC1(config-if)# isis circuit-type level-2-only`
+PC1(config-if)# isis circuit-type level-2-only
 
-`PC1(config-if)# do wr`
+PC1(config-if)# do wr
 
 **Часть 2..Верификация**
 
-`PC2# show isis interface`
+PC2# show isis interface
 
-`Area 1:`
+Area 1:
 
-`Interface   CircId   State    Type     Level`
+Interface   CircId   State    Type     Level
 
-`lo          0x0      Up       loopback L2`
+lo          0x0      Up       loopback L2
 
-`eth1        0x0      Up       p2p      L2`
+eth1        0x0      Up       p2p      L2
 
-`PC2# show isis interface detail`
+PC2# show isis interface detail
 
-`Area 1:`
+Area 1:
 
-`Interface: lo, State: Up, Passive, Circuit Id: 0x0`
+Interface: lo, State: Up, Passive, Circuit Id: 0x0
 
-`Type: loopback, Level: L2`
+Type: loopback, Level: L2
 
-`[Level-2]Level-2) Information:`
+[Level-2]Level-2) Information:
 
-`Metric: 10`
+Metric: 10
 
-`Interface: eth1, State: Up, Active, Circuit Id: 0x0`
+Interface: eth1, State: Up, Active, Circuit Id: 0x0
 
-`Type: p2p, Level: L2`
+Type: p2p, Level: L2
 
-`[Level-2](Level-2) Information:`
+[Level-2](Level-2) Information:
 
-`Metric: 10, Active neighbors: 1`
+Metric: 10, Active neighbors: 1
 
-`Hello interval: 3, Holddown count: 10 (pad)`
+Hello interval: 3, Holddown count: 10 (pad)
 
-`CNSP interval: 10, PSNP interval: 2`
+CNSP interval: 10, PSNP interval: 2
 
-`IP Prefix(es):`
+IP Prefix(es):
 
-`192.168.22.4/24`
+192.168.22.4/24
 
-`IPv6 Link-Locals:`
+IPv6 Link-Locals:
 
-`fe80::a8c1:abff:fe36:e031/64`
+fe80::a8c1:abff:fe36:e031/64
 
-`PC2# show isis neighbor detail`
+PC2# show isis neighbor detail
 
-`Area 1:`
+Area 1:
 
-`router2`
+router2
 
-`Interface: eth1, Level: 2, State: Up, Expires in 30s`
+Interface: eth1, Level: 2, State: Up, Expires in 30s
 
-`Adjacency flaps: 1, Last: 1m23s ago`
+Adjacency flaps: 1, Last: 1m23s ago
 
-`Circuit type: L2, Speaks: IPv4`
+Circuit type: L2, Speaks: IPv4
 
-`SNPA: 2020.2020.2020`
+SNPA: 2020.2020.2020
 
-`Area Address(es):`
+Area Address(es):
 
-`49.0001`
+49.0001
 
-`IPv4 Address(es):`
+IPv4 Address(es):
 
-`192.168.22.2`
+192.168.22.2
 
-`PC2# show isis route level-2`
+PC2# show isis route level-2
 
-`Area 1:`
+Area 1:
 
-`IS-IS L2 IPv4 routing table:`
+IS-IS L2 IPv4 routing table:
 
-`## Prefix           Metric  Interface  Nexthop       Label(s)`
+## Prefix           Metric  Interface  Nexthop       Label(s)
 
-`10.10.10.2/32    20      eth1       192.168.22.2  -`
+10.10.10.2/32    20      eth1       192.168.22.2  -
 
-`10.10.10.3/32    30      eth1       192.168.22.2  -`
+10.10.10.3/32    30      eth1       192.168.22.2  -
 
-`192.168.2.0/24   30      eth1       192.168.22.2  -`
+192.168.2.0/24   30      eth1       192.168.22.2  -
 
-`192.168.3.0/24   20      eth1       192.168.22.2  -`
+192.168.3.0/24   20      eth1       192.168.22.2  -
 
-`192.168.11.0/24  40      eth1       192.168.22.2  -`
+192.168.11.0/24  40      eth1       192.168.22.2  -
 
-`192.168.22.0/24  20      eth1       192.168.22.2  -`
+192.168.22.0/24  20      eth1       192.168.22.2  -
 
-`192.168.33.0/24  30      eth1       192.168.22.2  -`
+192.168.33.0/24  30      eth1       192.168.22.2  -
 
-`PC2# show ip route`
+PC2# show ip route
+Codes: K - kernel route, C - connected, S - static, R - RIP,
 
-`Codes: K - kernel route, C - connected, S - static, R - RIP,`
+O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
 
-`O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,`
+T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
 
-`T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,`
+f - OpenFabric,
 
-`f - OpenFabric,`
+> - selected route, * - FIB route, q - queued, r - rejected, b - backup
 
-`> - selected route, * - FIB route, q - queued, r - rejected, b - backup`
+t - trapped, o - offload failure
 
-`t - trapped, o - offload failure`
 
+K>* 0.0.0.0/0 [0/0] via 172.20.20.1, eth0, 2d00h50m
 
-`K>* 0.0.0.0/0 [0/0] via 172.20.20.1, eth0, 2d00h50m`
+S>* 10.10.10.1/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h05m
 
-`S>* 10.10.10.1/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h05m`
+I   10.10.10.2/32 [115/20] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I   10.10.10.2/32 [115/20] via 192.168.22.2, eth1, weight 1, 00:01:58`
+S>* 10.10.10.2/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h06m
 
-`S>* 10.10.10.2/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h06m`
+I   10.10.10.3/32 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I   10.10.10.3/32 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58`
+S>* 10.10.10.3/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h04m
 
-`S>* 10.10.10.3/32 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h04m`
+C>* 172.20.20.0/24 is directly connected, eth0, 2d00h50m
 
-`C>* 172.20.20.0/24 is directly connected, eth0, 2d00h50m`
+I>* 192.168.2.0/24 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I>* 192.168.2.0/24 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58`
+I>* 192.168.3.0/24 [115/20] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I>* 192.168.3.0/24 [115/20] via 192.168.22.2, eth1, weight 1, 00:01:58`
+I   192.168.11.0/24 [115/40] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I   192.168.11.0/24 [115/40] via 192.168.22.2, eth1, weight 1, 00:01:58`
+S>* 192.168.11.0/24 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h06m
 
-`S>* 192.168.11.0/24 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h06m`
+I   192.168.22.0/24 [115/20] via 192.168.22.2, eth1 inactive, weight 1, 00:01:58
 
-`I   192.168.22.0/24 [115/20] via 192.168.22.2, eth1 inactive, weight 1, 00:01:58`
+C>* 192.168.22.0/24 is directly connected, eth1, 2d00h06m
 
-`C>* 192.168.22.0/24 is directly connected, eth1, 2d00h06m`
+I   192.168.33.0/24 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58
 
-`I   192.168.33.0/24 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58`
-
-`S>* 192.168.33.0/24 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h03m`
+S>* 192.168.33.0/24 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h03m
 
 Обратите внимание, что несмотря на наличие маршрутов от протокола ISIS в таблице маршрутов, они все равно не используются маршрутизатором (он по-прежнему предпочитает статические маршруты в силу их более высокой степени предпочтительности или administrative distance). Поэтому их необходимо удалить на всех устройствах в сети:
 PC1
-`PC1# conf`
+PC1# conf
+`PC1(config)# no ip route 10.10.10.0/24 192.168.11.1 eth1
 
-`PC1(config)# no ip route 10.10.10.0/24 192.168.11.1 eth1`
+PC1(config)# no ip route 192.168.22.0/24 192.168.11.1 eth1
 
-`PC1(config)# no ip route 192.168.22.0/24 192.168.11.1 eth1`
+PC1(config)# no ip route 192.168.33.0/24 192.168.11.1 eth1
 
-`PC1(config)# no ip route 192.168.33.0/24 192.168.11.1 eth1`
+PC1(config)# do wr
 
-`PC1(config)# do wr`
+PC1# show ip route
 
-`PC1# show ip route`
+Codes: K - kernel route, C - connected, S - static, R - RIP,
 
-`Codes: K - kernel route, C - connected, S - static, R - RIP,`
+O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
 
-`O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,`
+T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
 
-`T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,`
+f - OpenFabric,
 
-`f - OpenFabric,`
+> - selected route, * - FIB route, q - queued, r - rejected, b - backup
 
-`> - selected route, * - FIB route, q - queued, r - rejected, b - backup`
-
-`t - trapped, o - offload failure`
+t - trapped, o - offload failure
 
 
-`K>* 0.0.0.0/0 [0/0] via 172.20.20.1, eth0, 2d01h06m`
+K>* 0.0.0.0/0 [0/0] via 172.20.20.1, eth0, 2d01h06m
 
-`I>* 10.10.10.2/32 [115/40] via 192.168.11.1, eth1, weight 1, 00:26:38`
+I>* 10.10.10.2/32 [115/40] via 192.168.11.1, eth1, weight 1, 00:26:38
 
-`I>* 10.10.10.3/32 [115/30] via 192.168.11.1, eth1, weight 1, 00:27:07`
+I>* 10.10.10.3/32 [115/30] via 192.168.11.1, eth1, weight 1, 00:27:07
 
-`C>* 172.20.20.0/24 is directly connected, eth0, 2d01h06m`
+C>* 172.20.20.0/24 is directly connected, eth0, 2d01h06m
 
-`I>* 192.168.2.0/24 [115/20] via 192.168.11.1, eth1, weight 1, 01:11:19`
+I>* 192.168.2.0/24 [115/20] via 192.168.11.1, eth1, weight 1, 01:11:19
 
-`I>* 192.168.3.0/24 [115/30] via 192.168.11.1, eth1, weight 1, 00:26:38`
+I>* 192.168.3.0/24 [115/30] via 192.168.11.1, eth1, weight 1, 00:26:38
 
-`I   192.168.11.0/24 [115/20] via 192.168.11.1, eth1 inactive, weight 1, 01:11:19`
+I   192.168.11.0/24 [115/20] via 192.168.11.1, eth1 inactive, weight 1, 01:11:19
 
-`C>* 192.168.11.0/24 is directly connected, eth1, 2d00h46m`
+C>* 192.168.11.0/24 is directly connected, eth1, 2d00h46m
 
-`I>* 192.168.22.0/24 [115/40] via 192.168.11.1, eth1, weight 1, 00:26:38`
+I>* 192.168.22.0/24 [115/40] via 192.168.11.1, eth1, weight 1, 00:26:38
 
 `I>* 192.168.33.0/24 [115/30] via 192.168.11.1, eth1, weight 1, 00:26:08`
 
 Аналогично для других маршрутизаторов.
 
 Просмотр LSDB на маршрутизаторе:
+PC1# show isis database
 
-`PC1# show isis database`
+Area 1:
 
-`Area 1:`
+IS-IS [Level-2](Level-2) link-state database:`
 
-`IS-IS [Level-2](Level-2) link-state database:`
+LSP ID                  PduLen  SeqNumber   Chksum  Holdtime  ATT/P/OL
 
-`LSP ID                  PduLen  SeqNumber   Chksum  Holdtime  ATT/P/OL`
+PC1.00-00                 83   0x0000000c  0x8f86    1005    0/0/0
 
-`PC1.00-00                 83   0x0000000c  0x8f86    1005    0/0/0`
+router1.00-00             106   0x0000004d  0x8041    1108    0/0/0
 
-`router1.00-00             106   0x0000004d  0x8041    1108    0/0/0`
+router2.00-00             115   0x0000000d  0x142a     679    0/0/0
 
-`router2.00-00             115   0x0000000d  0x142a     679    0/0/0`
+PC2.00-00                  83   0x00000007  0x5637     759    0/0/0
 
-`PC2.00-00                  83   0x00000007  0x5637     759    0/0/0`
+router3.00-00             134   0x0000000a  0x99aa    1087    0/0/0
 
-`router3.00-00             134   0x0000000a  0x99aa    1087    0/0/0`
+PC3.00-00                  83   0x00000009  0x9488    1133    0/0/0
 
-`PC3.00-00                  83   0x00000009  0x9488    1133    0/0/0`
+6 LSPs`
 
-`6 LSPs`
+PC1# show isis database detail
 
-`PC1# show isis database detail`
+Area 1:
 
-`Area 1:`
+IS-IS [Level-2](Level-2) link-state database:
 
-`IS-IS [Level-2](Level-2) link-state database:`
+LSP ID                  PduLen  SeqNumber   Chksum  Holdtime  ATT/P/OL
 
-`LSP ID                  PduLen  SeqNumber   Chksum  Holdtime  ATT/P/OL`
+PC1.00-00            *     83   0x0000000c  0x8f86     981    0/0/0
 
-`PC1.00-00            *     83   0x0000000c  0x8f86     981    0/0/0`
+Protocols Supported: IPv4
 
-`Protocols Supported: IPv4`
+Area Address: 49.0001
 
-`Area Address: 49.0001`
+Hostname: PC1
 
-`Hostname: PC1`
+TE Router ID: 192.168.11.4
 
-`TE Router ID: 192.168.11.4`
+Router Capability: 192.168.11.4 , D:0, S:0
 
-`Router Capability: 192.168.11.4 , D:0, S:0`
+Extended Reachability: 1000.0000.1001.00 (Metric: 10)
 
-`Extended Reachability: 1000.0000.1001.00 (Metric: 10)`
+IPv4 Interface Address: 192.168.11.4
 
-`IPv4 Interface Address: 192.168.11.4`
+Extended IP Reachability: 192.168.11.0/24 (Metric: 10)
 
-`Extended IP Reachability: 192.168.11.0/24 (Metric: 10)`
+router1.00-00             106   0x0000004d  0x8041    1084    0/0/0
 
-`router1.00-00             106   0x0000004d  0x8041    1084    0/0/0`
+Protocols Supported: IPv4
 
-`Protocols Supported: IPv4`
+Area Address: 49.0001
 
-`Area Address: 49.0001`
+Hostname: router1
 
-`Hostname: router1`
+TE Router ID: 10.10.10.1
 
-`TE Router ID: 10.10.10.1`
+Router Capability: 10.10.10.1 , D:0, S:0
 
-`Router Capability: 10.10.10.1 , D:0, S:0`
+`Extended Reachability: 3000.0000.3000.00 (Metric: 10)
 
-`Extended Reachability: 3000.0000.3000.00 (Metric: 10)`
+`Extended Reachability: 0000.0000.0001.00 (Metric: 10)
 
-`Extended Reachability: 0000.0000.0001.00 (Metric: 10)`
+Extended IP Reachability: 192.168.2.0/24 (Metric: 10)
 
-`IPv4 Interface Address: 10.10.10.1`
+Extended IP Reachability: 192.168.11.0/24 (Metric: 10)
 
-`Extended IP Reachability: 192.168.2.0/24 (Metric: 10)`
-
-`Extended IP Reachability: 192.168.11.0/24 (Metric: 10)`
-
-`[SNIP]`
+[SNIP]
 
 Проверка IP-связности между РС:
 
-`PC1# ping 192.168.22.4`
+PC1# ping 192.168.22.4
 
-`PING 192.168.22.4 (192.168.22.4): 56 data bytes`
+PING 192.168.22.4 (192.168.22.4): 56 data bytes
 
-`64 bytes from 192.168.22.4: seq=0 ttl=61 time=0.157 ms`
+64 bytes from 192.168.22.4: seq=0 ttl=61 time=0.157 ms
 
-`64 bytes from 192.168.22.4: seq=1 ttl=61 time=0.127 ms`
+64 bytes from 192.168.22.4: seq=1 ttl=61 time=0.127 ms
 
-`64 bytes from 192.168.22.4: seq=2 ttl=61 time=0.175 ms`
+64 bytes from 192.168.22.4: seq=2 ttl=61 time=0.175 ms
 
-`^C`
+^C
 
-`--- 192.168.22.4 ping statistics ---`
+--- 192.168.22.4 ping statistics ---
 
-`3 packets transmitted, 3 packets received, 0% packet loss`
+3 packets transmitted, 3 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.127/0.153/0.175 ms`
+round-trip min/avg/max = 0.127/0.153/0.175 ms
 
-`PC1# traceroute 192.168.22.4`
+PC1# traceroute 192.168.22.4
 
-`traceroute to 192.168.22.4 (192.168.22.4), 30 hops max, 46 byte packets`
+traceroute to 192.168.22.4 (192.168.22.4), 30 hops max, 46 byte packets
 
-`1  192.168.11.1 (192.168.11.1)  0.006 ms  0.008 ms  0.005 ms`
+1  192.168.11.1 (192.168.11.1)  0.006 ms  0.008 ms  0.005 ms
 
-`2  192.168.2.3 (192.168.2.3)  0.004 ms  0.006 ms  0.005 ms`
+2  192.168.2.3 (192.168.2.3)  0.004 ms  0.006 ms  0.005 ms
 
-`3  192.168.3.2 (192.168.3.2)  0.004 ms  0.013 ms  0.010 ms`
+3  192.168.3.2 (192.168.3.2)  0.004 ms  0.013 ms  0.010 ms
 
-`4  192.168.22.4 (192.168.22.4)  0.007 ms  0.012 ms  0.009 ms`
+4  192.168.22.4 (192.168.22.4)  0.007 ms  0.012 ms  0.009 ms
 
-`PC2# ping 192.168.11.4`
+PC2# ping 192.168.11.4
 
-`PING 192.168.11.4 (192.168.11.4): 56 data bytes`
+`ING 192.168.11.4 (192.168.11.4): 56 data bytes
 
-`64 bytes from 192.168.11.4: seq=0 ttl=61 time=0.177 ms`
+64 bytes from 192.168.11.4: seq=0 ttl=61 time=0.177 ms
 
-`64 bytes from 192.168.11.4: seq=1 ttl=61 time=0.200 ms`
+64 bytes from 192.168.11.4: seq=1 ttl=61 time=0.200 ms
 
-`^C`
+^C
 
-`--- 192.168.11.4 ping statistics ---`
+--- 192.168.11.4 ping statistics ---
 
-`2 packets transmitted, 2 packets received, 0% packet loss`
+2 packets transmitted, 2 packets received, 0% packet loss
 
-`round-trip min/avg/max = 0.177/0.188/0.200 ms`
+round-trip min/avg/max = 0.177/0.188/0.200 ms
 
-`PC2# traceroute 192.168.11.4`
+PC2# traceroute 192.168.11.4
 
-`traceroute to 192.168.11.4 (192.168.11.4), 30 hops max, 46 byte packets`
+traceroute to 192.168.11.4 (192.168.11.4), 30 hops max, 46 byte packets
 
-`1  192.168.22.2 (192.168.22.2)  0.009 ms  0.007 ms  0.007 ms`
+1  192.168.22.2 (192.168.22.2)  0.009 ms  0.007 ms  0.007 ms
 
-`2  192.168.3.3 (192.168.3.3)  0.005 ms  0.009 ms  0.023 ms`
+2  192.168.3.3 (192.168.3.3)  0.005 ms  0.009 ms  0.023 ms
 
-`3  192.168.2.1 (192.168.2.1)  0.004 ms  0.009 ms  0.007 ms`
+3  192.168.2.1 (192.168.2.1)  0.004 ms  0.009 ms  0.007 ms
 
-`4  192.168.11.4 (192.168.11.4)  0.005 ms  0.007 ms  0.005 ms`
+4  192.168.11.4 (192.168.11.4)  0.005 ms  0.007 ms  0.005 ms
 
-`PC2#`
+PC2#
 
 
 # Лабораторная работа 3: Дизайн IP-фабрики в ЦОД по заданным параметрам
@@ -1113,117 +1109,117 @@ TBD
 ## Задание к лабораторной работе:
 
 ## По аналогии с лабораторными работами 1 и 2 (необходимо создать папки leaf1, leaf2, spine1, spine2, spine3, spine4 и скопировать в них конфигурацию FRR из уже существующей папки, например, router1, собрать и запустить топологию виртуальной IP-фабрики согласно прилагаемой схеме. Топологический файл для containerlab прилагается.
-`$ cat frrlab4.yml`
+$ cat frrlab4.yml
 
-`name: frrlab4`
+name: frrlab4
 
-`topology:`
+topology:
 
-  `nodes:`
+  nodes:
 
-    `leaf1:`
+    leaf1:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- leaf1/daemons:/etc/frr/daemons`
+        - leaf1/daemons:/etc/frr/daemons
 
-    `leaf2:`
+    leaf2:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- leaf2/daemons:/etc/frr/daemons`
+        - leaf2/daemons:/etc/frr/daemons
 
-    `spine1:`
+    spine1:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- spine1/daemons:/etc/frr/daemons`
+        - spine1/daemons:/etc/frr/daemons
 
-    `spine2:`
+    spine2:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- spine2/daemons:/etc/frr/daemons`
+        - spine2/daemons:/etc/frr/daemons
 
-    `spine3:`
+    spine3:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- spine2/daemons:/etc/frr/daemons`
+        - spine2/daemons:/etc/frr/daemons
 
-    `spine4:`
+    spine4:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- spine2/daemons:/etc/frr/daemons`
+        - spine2/daemons:/etc/frr/daemons
 
-    `PC1:`
+    PC1:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-        `- PC1/daemons:/etc/frr/daemons`
+        - PC1/daemons:/etc/frr/daemons
 
-    `PC2:`
+    PC2:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-         `- PC2/daemons:/etc/frr/daemons`
+         - PC2/daemons:/etc/frr/daemons
 
 
 
-  `links:`
+  links:
 
-    `- endpoints: ["leaf1:eth1", "spine2:eth1"]`
+    - endpoints: ["leaf1:eth1", "spine2:eth1"]
 
-    `- endpoints: ["leaf1:eth2", "spine1:eth2"]`
+    - endpoints: ["leaf1:eth2", "spine1:eth2"]
 
-    `- endpoints: ["leaf1:eth4", "spine3:eth2"]`
+    - endpoints: ["leaf1:eth4", "spine3:eth2"]
 
-    `- endpoints: ["leaf1:eth5", "spine4:eth1"]`
+    - endpoints: ["leaf1:eth5", "spine4:eth1"]
 
-    `- endpoints: ["leaf2:eth2", "spine2:eth2"]`
+    - endpoints: ["leaf2:eth2", "spine2:eth2"]
 
-    `- endpoints: ["leaf2:eth1", "spine1:eth1"]`
+    - endpoints: ["leaf2:eth1", "spine1:eth1"]
 
-    `- endpoints: ["leaf2:eth4", "spine3:eth1"]`
+    - endpoints: ["leaf2:eth4", "spine3:eth1"]
 
-    `- endpoints: ["leaf2:eth5", "spine4:eth2"]`
+    - endpoints: ["leaf2:eth5", "spine4:eth2"]
 
-    `- endpoints: ["PC1:eth1", "leaf1:eth3"]`
+    - endpoints: ["PC1:eth1", "leaf1:eth3"]
 
-    `- endpoints: ["PC2:eth1", "leaf2:eth3"]`
+    - endpoints: ["PC2:eth1", "leaf2:eth3"]
 
 ## 2. Настроить на всех устройствах IP-адреса согласно схеме. Router ID - RID, - это адрес lo интерфейса.
 
