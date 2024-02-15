@@ -63,82 +63,82 @@
 `name: frrlab1_1`
 
 
-`topology:`
+topology:
 
-  `nodes:`
+  nodes:
 
-    `router1:`
+    router1:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router1/daemons:/etc/frr/daemons`
+        - router1/daemons:/etc/frr/daemons
 
-    `router2:`
+    router2:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router2/daemons:/etc/frr/daemons`
+        - router2/daemons:/etc/frr/daemons
 
-    `router3:`
+    router3:
 
-      `kind: linux`
+      kind: linux
 
-      `image: frrouting/frr:latest`
+      image: frrouting/frr:latest
 
-      `binds:`
+      binds:
 
-        `- router3/daemons:/etc/frr/daemons`
+        - router3/daemons:/etc/frr/daemons
 
-    `PC1:`
+    PC1:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-        `- PC1/daemons:/etc/frr/daemons`
+        - PC1/daemons:/etc/frr/daemons
 
-    `PC2:`
+    PC2:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-         `- PC2/daemons:/etc/frr/daemons`
+         - PC2/daemons:/etc/frr/daemons
 
-    `PC3:`
+    PC3:
 
-     `kind: linux`
+     kind: linux
 
-     `image: frrouting/frr:latest`
+     image: frrouting/frr:latest
 
-     `binds:`
+     binds:
 
-         `- PC3/daemons:/etc/frr/daemons`
-`links:`
+         - PC3/daemons:/etc/frr/daemons
+links:
 
-    `- endpoints: ["router1:eth1", "router2:eth1"]`
+    - endpoints: ["router1:eth1", "router2:eth1"]
 
-    `- endpoints: ["router1:eth2", "router3:eth1"]`
+    - endpoints: ["router1:eth2", "router3:eth1"]
 
-    `- endpoints: ["router2:eth2", "router3:eth2"]`
+    - endpoints: ["router2:eth2", "router3:eth2"]
 
-    `- endpoints: ["PC1:eth1", "router1:eth3"]`
+    - endpoints: ["PC1:eth1", "router1:eth3"]
 
-    `- endpoints: ["PC2:eth1", "router2:eth3"]`
+    - endpoints: ["PC2:eth1", "router2:eth3"]
 
-    `- endpoints: ["PC3:eth1", "router3:eth3"]`
+    - endpoints: ["PC3:eth1", "router3:eth3"]
 
 Файл описывает кол-во и тип узлов, место хранения имиджей, а также топологическую связность между ними (раздел links).
 
