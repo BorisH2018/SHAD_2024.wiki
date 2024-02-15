@@ -126,7 +126,7 @@
      binds:
 
          - PC3/daemons:/etc/frr/daemons
-links:
+`links:`
 
     - endpoints: ["router1:eth1", "router2:eth1"]
 
