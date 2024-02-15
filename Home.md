@@ -65,7 +65,7 @@
 
 `topology:`
 
-  nodes:
+`  nodes:`
 
     router1:
 
