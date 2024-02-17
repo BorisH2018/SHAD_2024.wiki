@@ -7,139 +7,107 @@
 
 Для эмуляции виртуальных маршрутизаторов и клиентских компьютеров предлагается использовать Docker контейнеры. Docker можно ставить как под Linux, так и под Windows, но в последнем случае необходим WSL.
 
-Само сетевое окружение создается при помощи containerlab ( https://containerlab.dev/quickstart/ ).
+Само сетевое окружение создается при помощи [containerlab](https://containerlab.dev/quickstart/).
 
-Виртуальные маршрутизатор и РС во всех лабораторных работах - это FRR ( https://docs.frrouting.org/en/latest/overview.html ).
+Виртуальные маршрутизатор и РС во всех лабораторных работах - это [FRR](https://docs.frrouting.org/en/latest/overview.html).
 
 Процедура инсталляции для Ubuntu (аналогично Windows + WSL):
 1. Инсталляция containerlab
 
-`$echo "deb [trusted=yes] https://apt.fury.io/netdevops/ /" | sudo tee -a /etc/apt/sources.list.d/netdevops.list`
-`$ sudo apt update && sudo apt install containerlab`
+```bash
+echo "deb [trusted=yes] https://apt.fury.io/netdevops/ /" | sudo tee -a /etc/apt/sources.list.d/netdevops.list
+sudo apt update && sudo apt install containerlab
+```
 
 2. Инсталляция Docker engine под WSL
 `$ curl -L https://gist.githubusercontent.com/hellt/e8095c1719a3ea0051165ff282d2b62a/raw/1dffb71d0495bb2be953c489cd06a25656d974a4/docker-install.sh | bash`
 
-Либо этот скрипт ( [install.sh](http://install.sh/) ) можно запустить также локально:
-`sudo apt-get remove docker docker-engine docker.io containerd runc`
+Можно выполнить скрипт явно, без скачивания. Ниже контент docker-install.sh из команды выше.
+```bash
+sudo apt-get remove docker docker-engine docker.io containerd runc
 
-`sudo apt-get update`
+sudo apt-get update
 
-`sudo apt-get install -y \`
-    `apt-transport-https \`
-    `ca-certificates \`
-    `curl \`
-    `gnupg-agent \`
-    `software-properties-common`
+sudo apt-get install -y \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg-agent \
+    software-properties-common
 
-`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 
-`sudo add-apt-repository \`
-   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
-   `$(lsb_release -cs) \`
-   `stable"`
+sudo add-apt-repository \
+   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+   $(lsb_release -cs) \
+   stable"
 
-`sudo apt-get update`
-`sudo apt-get install -y docker-ce docker-ce-cli containerd.io`
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+```
 
 3. Запуск Docker
+
 `sudo service docker start`
 
 4. Инсталляция контейнера с FRR (отмечу, что FRR контейнер идет не с самой последней версией FRR, но для наших лабораторных задач это не принципиально)
+
 `sudo docker pull frrouting/frr`
 
 5. Проверка получения образов
-`sudo docker images`
 
-`REPOSITORY                TAG       IMAGE ID       CREATED         SIZE`
-
-`frrouting/frr             latest    d19bacb84eae   14 months ago   151MB`
+```
+# sudo docker images
+REPOSITORY                TAG       IMAGE ID       CREATED         SIZE
+frrouting/frr             latest    d19bacb84eae   14 months ago   151MB
+```
 
 6. Тестовая топология в containerlab определяется специальным yml файлом ( https://containerlab.dev/manual/topo-def-file/ )
 Ниже его пример для первых двух лабораторных работ.
 
 `cat frrlab1_1.yml`
-
-`name: frrlab1_1`
-
-
-`topology:`
-
-`  nodes:`
-
+```yml
+name: frrlab1_1
+topology:
+  nodes:
     router1:
-
       kind: linux
-
       image: frrouting/frr:latest
-
       binds:
-
         - router1/daemons:/etc/frr/daemons
-
     router2:
-
       kind: linux
-
       image: frrouting/frr:latest
-
       binds:
-
         - router2/daemons:/etc/frr/daemons
-
     router3:
-
       kind: linux
-
       image: frrouting/frr:latest
-
       binds:
-
         - router3/daemons:/etc/frr/daemons
-
     PC1:
-
      kind: linux
-
      image: frrouting/frr:latest
-
      binds:
-
         - PC1/daemons:/etc/frr/daemons
-
     PC2:
-
      kind: linux
-
      image: frrouting/frr:latest
-
      binds:
-
          - PC2/daemons:/etc/frr/daemons
-
     PC3:
-
      kind: linux
-
      image: frrouting/frr:latest
-
      binds:
-
          - PC3/daemons:/etc/frr/daemons
-`links:`
-
+  links:
     - endpoints: ["router1:eth1", "router2:eth1"]
-
     - endpoints: ["router1:eth2", "router3:eth1"]
-
     - endpoints: ["router2:eth2", "router3:eth2"]
-
     - endpoints: ["PC1:eth1", "router1:eth3"]
-
     - endpoints: ["PC2:eth1", "router2:eth3"]
-
     - endpoints: ["PC3:eth1", "router3:eth3"]
-
+```
 Файл описывает кол-во и тип узлов, место хранения имиджей, а также топологическую связность между ними (раздел links).
 
 Данный файл необходимо создать в соответствующей папке:
