@@ -560,10 +560,11 @@ R1
 **Часть 1. Настройка ISIS**
 1.Подключаемся к консоли маршрутизатора
 
-$ sudo docker exec -it clab-frrlab1_1-router1 vtysh
+`$ sudo docker exec -it clab-frrlab1_1-router1 vtysh`
 
 **2. Базовая настройка ISIS**
 
+''''
 router isis 1
 
 is-type level-2-only
@@ -618,9 +619,11 @@ isis circuit-type level-2-only
 isis network point-to-point
 
 exit
+''''
 
 Для РС и остальных R-маршрутизаторов провести аналогичные настройки. (параметры NET брать из схемы).
 
+''''
 PC1(config)# router isis 1
 
 PC1(config-router)# net 49.0001.0000.0000.0001.00
@@ -644,9 +647,10 @@ PC1(config-if)# isis network point-to-point
 PC1(config-if)# isis circuit-type level-2-only
 
 PC1(config-if)# do wr
+''''
 
 **Часть 2..Верификация**
-
+''''
 PC2# show isis interface
 
 Area 1:
@@ -776,8 +780,10 @@ C>* 192.168.22.0/24 is directly connected, eth1, 2d00h06m
 I   192.168.33.0/24 [115/30] via 192.168.22.2, eth1, weight 1, 00:01:58
 
 S>* 192.168.33.0/24 [1/0] via 192.168.22.2, eth1, weight 1, 2d00h03m
+''''
 
 Обратите внимание, что несмотря на наличие маршрутов от протокола ISIS в таблице маршрутов, они все равно не используются маршрутизатором (он по-прежнему предпочитает статические маршруты в силу их более высокой степени предпочтительности или administrative distance). Поэтому их необходимо удалить на всех устройствах в сети:
+''''
 PC1
 PC1# conf
 `PC1(config)# no ip route 10.10.10.0/24 192.168.11.1 eth1
@@ -821,11 +827,13 @@ C>* 192.168.11.0/24 is directly connected, eth1, 2d00h46m
 
 I>* 192.168.22.0/24 [115/40] via 192.168.11.1, eth1, weight 1, 00:26:38
 
-`I>* 192.168.33.0/24 [115/30] via 192.168.11.1, eth1, weight 1, 00:26:08`
+I>* 192.168.33.0/24 [115/30] via 192.168.11.1, eth1, weight 1, 00:26:08
 
+''''
 Аналогично для других маршрутизаторов.
 
 Просмотр LSDB на маршрутизаторе:
+''''
 PC1# show isis database
 
 Area 1:
@@ -895,8 +903,10 @@ Extended IP Reachability: 192.168.2.0/24 (Metric: 10)
 Extended IP Reachability: 192.168.11.0/24 (Metric: 10)
 
 [SNIP]
+''''
 
 Проверка IP-связности между РС:
+''''
 
 PC1# ping 192.168.22.4
 
@@ -957,7 +967,7 @@ traceroute to 192.168.11.4 (192.168.11.4), 30 hops max, 46 byte packets
 4  192.168.11.4 (192.168.11.4)  0.005 ms  0.007 ms  0.005 ms
 
 PC2#
-
+''''
 
 # Лабораторная работа 3: Дизайн IP-фабрики в ЦОД по заданным параметрам
 
