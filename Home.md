@@ -134,7 +134,7 @@ cd ${WORKDIR}
 vi frrlab1_1.yml
 
 # Cоздаем папку для каждого маршрутизатора FRR:
-cd ${WORKDID}
+cd ${WORKDIR}
 mkdir router1
 mkdir router2
 mkdir router3
